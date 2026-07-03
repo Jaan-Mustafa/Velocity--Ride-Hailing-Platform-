@@ -1,0 +1,876 @@
+{
+	"info": {
+		"_postman_id": "driver-service-phase4-2026",
+		"name": "VeloCity - Driver Service (Phase 4)",
+		"description": "Complete Postman collection for testing Phase 4: Driver & Location Services\n\n## Prerequisites\n1. User Service running on port 8081\n2. Driver Service running on port 8083\n3. PostgreSQL running (velocity_db)\n4. Redis running on port 6379\n\n## Testing Flow\n1. Create users with DRIVER role (from User Service)\n2. Register drivers using user IDs\n3. Update driver availability (go online)\n4. Update driver locations\n5. Search for nearby drivers\n6. Test validation scenarios\n\n## Base URLs\n- User Service: http://localhost:8081\n- Driver Service: http://localhost:8083",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Prerequisites - User Service",
+			"item": [
+				{
+					"name": "Register Driver User 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.data && response.data.id) {",
+									"        pm.collectionVariables.set('userId1', response.data.id);",
+									"        pm.environment.set('userId1', response.data.id);",
+									"        console.log('User 1 ID saved:', response.data.id);",
+									"    }",
+									"}",
+									"",
+									"pm.test('Status code is 201', function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test('User registered successfully', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.data).to.have.property('id');",
+									"    pm.expect(response.data.role).to.eql('DRIVER');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Driver\",\n  \"email\": \"john.driver@test.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"password123\",\n  \"role\": \"DRIVER\"\n}"
+						},
+						"url": {
+							"raw": "{{userServiceUrl}}/api/users/register",
+							"host": [
+								"{{userServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"register"
+							]
+						},
+						"description": "Register a user with DRIVER role. Save the userId for driver registration."
+					},
+					"response": []
+				},
+				{
+					"name": "Register Driver User 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.data && response.data.id) {",
+									"        pm.collectionVariables.set('userId2', response.data.id);",
+									"        pm.environment.set('userId2', response.data.id);",
+									"        console.log('User 2 ID saved:', response.data.id);",
+									"    }",
+									"}",
+									"",
+									"pm.test('Status code is 201', function () {",
+									"    pm.response.to.have.status(201);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Sarah Driver\",\n  \"email\": \"sarah.driver@test.com\",\n  \"phone\": \"9876543211\",\n  \"password\": \"password123\",\n  \"role\": \"DRIVER\"\n}"
+						},
+						"url": {
+							"raw": "{{userServiceUrl}}/api/users/register",
+							"host": [
+								"{{userServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register Driver User 3",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.data && response.data.id) {",
+									"        pm.collectionVariables.set('userId3', response.data.id);",
+									"        pm.environment.set('userId3', response.data.id);",
+									"        console.log('User 3 ID saved:', response.data.id);",
+									"    }",
+									"}",
+									"",
+									"pm.test('Status code is 201', function () {",
+									"    pm.response.to.have.status(201);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Mike Driver\",\n  \"email\": \"mike.driver@test.com\",\n  \"phone\": \"9876543212\",\n  \"password\": \"password123\",\n  \"role\": \"DRIVER\"\n}"
+						},
+						"url": {
+							"raw": "{{userServiceUrl}}/api/users/register",
+							"host": [
+								"{{userServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"register"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Create test users with DRIVER role before registering drivers"
+		},
+		{
+			"name": "1. Driver Registration",
+			"item": [
+				{
+					"name": "Register Driver 1 - SEDAN",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.data && response.data.id) {",
+									"        pm.collectionVariables.set('driverId1', response.data.id);",
+									"        pm.environment.set('driverId1', response.data.id);",
+									"        console.log('Driver 1 ID saved:', response.data.id);",
+									"    }",
+									"}",
+									"",
+									"pm.test('Status code is 201', function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test('Driver registered successfully', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.message).to.include('registered successfully');",
+									"    pm.expect(response.data).to.have.property('id');",
+									"    pm.expect(response.data.vehicleType).to.eql('SEDAN');",
+									"    pm.expect(response.data.isAvailable).to.be.false;",
+									"    pm.expect(response.data.rating).to.eql(5.0);",
+									"    pm.expect(response.data.totalRides).to.eql(0);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": {{userId1}},\n  \"licenseNumber\": \"DL1234567890\",\n  \"vehicleType\": \"SEDAN\",\n  \"vehicleModel\": \"Toyota Camry\",\n  \"vehicleNumber\": \"KA01AB1234\"\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/register",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"register"
+							]
+						},
+						"description": "Register first driver with SEDAN vehicle type"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Driver 2 - SUV",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.data && response.data.id) {",
+									"        pm.collectionVariables.set('driverId2', response.data.id);",
+									"        pm.environment.set('driverId2', response.data.id);",
+									"        console.log('Driver 2 ID saved:', response.data.id);",
+									"    }",
+									"}",
+									"",
+									"pm.test('Status code is 201', function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test('Driver registered successfully', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.data.vehicleType).to.eql('SUV');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": {{userId2}},\n  \"licenseNumber\": \"DL2222222222\",\n  \"vehicleType\": \"SUV\",\n  \"vehicleModel\": \"Honda CR-V\",\n  \"vehicleNumber\": \"KA01AB2222\"\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/register",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"register"
+							]
+						},
+						"description": "Register second driver with SUV vehicle type"
+					},
+					"response": []
+				},
+				{
+					"name": "Register Driver 3 - HATCHBACK",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    if (response.data && response.data.id) {",
+									"        pm.collectionVariables.set('driverId3', response.data.id);",
+									"        pm.environment.set('driverId3', response.data.id);",
+									"        console.log('Driver 3 ID saved:', response.data.id);",
+									"    }",
+									"}",
+									"",
+									"pm.test('Status code is 201', function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test('Driver registered successfully', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.data.vehicleType).to.eql('HATCHBACK');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": {{userId3}},\n  \"licenseNumber\": \"DL3333333333\",\n  \"vehicleType\": \"HATCHBACK\",\n  \"vehicleModel\": \"Maruti Swift\",\n  \"vehicleNumber\": \"KA01AB3333\"\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/register",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"register"
+							]
+						},
+						"description": "Register third driver with HATCHBACK vehicle type"
+					},
+					"response": []
+				}
+			],
+			"description": "Register drivers with different vehicle types"
+		},
+		{
+			"name": "2. Get Driver Profile",
+			"item": [
+				{
+					"name": "Get Driver 1 by Driver ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Driver profile retrieved', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.data).to.have.property('id');",
+									"    pm.expect(response.data).to.have.property('licenseNumber');",
+									"    pm.expect(response.data).to.have.property('vehicleType');",
+									"    pm.expect(response.data).to.have.property('isAvailable');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/{{driverId1}}",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driverId1}}"
+							]
+						},
+						"description": "Get driver profile by driver ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Driver 1 by User ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Driver profile retrieved by user ID', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.data.userId).to.eql(pm.collectionVariables.get('userId1'));",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/user/{{userId1}}",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"user",
+								"{{userId1}}"
+							]
+						},
+						"description": "Get driver profile by user ID"
+					},
+					"response": []
+				}
+			],
+			"description": "Retrieve driver profiles by driver ID or user ID"
+		},
+		{
+			"name": "3. Update Availability",
+			"item": [
+				{
+					"name": "Driver 1 - Go Online",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Driver is now available', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.message).to.include('Availability updated');",
+									"    pm.expect(response.data.isAvailable).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isAvailable\": true\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/{{driverId1}}/availability",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driverId1}}",
+								"availability"
+							]
+						},
+						"description": "Make driver 1 available (online)"
+					},
+					"response": []
+				},
+				{
+					"name": "Driver 2 - Go Online",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Driver is now available', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.data.isAvailable).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isAvailable\": true\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/{{driverId2}}/availability",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driverId2}}",
+								"availability"
+							]
+						},
+						"description": "Make driver 2 available (online)"
+					},
+					"response": []
+				},
+				{
+					"name": "Driver 3 - Go Online",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Driver is now available', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.data.isAvailable).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isAvailable\": true\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/{{driverId3}}/availability",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driverId3}}",
+								"availability"
+							]
+						},
+						"description": "Make driver 3 available (online)"
+					},
+					"response": []
+				},
+				{
+					"name": "Driver 1 - Go Offline",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Driver is now unavailable', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.data.isAvailable).to.be.false;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isAvailable\": false\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/{{driverId1}}/availability",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driverId1}}",
+								"availability"
+							]
+						},
+						"description": "Make driver 1 unavailable (offline) - for testing"
+					},
+					"response": []
+				}
+			],
+			"description": "Toggle driver availability (online/offline)"
+		},
+		{
+			"name": "4. Update Location",
+			"item": [
+				{
+					"name": "Driver 1 - Koramangala, Bangalore",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Location updated successfully', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.message).to.include('Location updated');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"latitude\": 12.9352,\n  \"longitude\": 77.6245\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/{{driverId1}}/location",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driverId1}}",
+								"location"
+							]
+						},
+						"description": "Update driver 1 location to Koramangala, Bangalore"
+					},
+					"response": []
+				},
+				{
+					"name": "Driver 2 - Indiranagar, Bangalore",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Location updated successfully', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"latitude\": 12.9716,\n  \"longitude\": 77.6412\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/{{driverId2}}/location",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driverId2}}",
+								"location"
+							]
+						},
+						"description": "Update driver 2 location to Indiranagar, Bangalore (2km from Koramangala)"
+					},
+					"response": []
+				},
+				{
+					"name": "Driver 3 - Whitefield, Bangalore",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Location updated successfully', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"latitude\": 12.9698,\n  \"longitude\": 77.7499\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/{{driverId3}}/location",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driverId3}}",
+								"location"
+							]
+						},
+						"description": "Update driver 3 location to Whitefield, Bangalore (15km from Koramangala - outside 5km radius)"
+					},
+					"response": []
+				}
+			],
+			"description": "Update driver locations in different areas of Bangalore"
+		},
+		{
+			"name": "5. Find Nearby Drivers",
+			"item": [
+				{
+					"name": "Search from Koramangala - 5km radius",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Nearby drivers found', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    pm.expect(response.data).to.be.an('array');",
+									"    console.log('Found drivers:', response.data.length);",
+									"});",
+									"",
+									"pm.test('Driver details are complete', function () {",
+									"    const response = pm.response.json();",
+									"    if (response.data.length > 0) {",
+									"        const driver = response.data[0];",
+									"        pm.expect(driver).to.have.property('driverId');",
+									"        pm.expect(driver).to.have.property('vehicleType');",
+									"        pm.expect(driver).to.have.property('vehicleModel');",
+									"        pm.expect(driver).to.have.property('rating');",
+									"        pm.expect(driver).to.have.property('distanceKm');",
+									"        pm.expect(driver).to.have.property('latitude');",
+									"        pm.expect(driver).to.have.property('longitude');",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"latitude\": 12.9352,\n  \"longitude\": 77.6245,\n  \"radiusKm\": 5.0,\n  \"limit\": 10\n}"
+						},
+						"url": {
+							"raw": "{{driverServiceUrl}}/api/drivers/nearby",
+							"host": [
+								"{{driverServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"nearby"
+							]
+						},
+						"description": "Search for nearby drivers from Koramangala within 5km radius. Should find Driver 1 and Driver 2, but NOT Driver 3 (too far)."
+					},
+					"response": []
+				},
+				{
+					"name": "Search with SEDAN filter",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status code is 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test('Only SEDAN vehicles returned', function () {",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.success).to.be.true;",
+									"    if (response.data.length > 0) {",
+									

@@ -1,0 +1,832 @@
+{
+  "info": {
+    "_postman_id": "b722d333-27b1-4a32-a82f-b08c93a249c4",
+    "name": "Velocity Project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51379648",
+    "_collection_link": "https://go.postman.co/collection/51379648-b722d333-27b1-4a32-a82f-b08c93a249c4?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "driver-service",
+      "item": [
+        {
+          "name": "checking-health-req",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "driver-service-info",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "RegisterDriverCar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{user-id}}\",\n  \"licenseNumber\": \"DL1234567898\",\n  \"vehicleType\": \"SEDAN\",\n  \"vehicleModel\": \"Toyota Camry\",\n  \"vehicleNumber\": \"KA01AB1230\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Driver-service}}/api/drivers/register",
+              "host": [
+                "{{Driver-service}}"
+              ],
+              "path": [
+                "api",
+                "drivers",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetDriverInfo",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "DriverInfoByUser",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Update-Availability",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n      \"isAvailable\": true   // or false\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Driver-service}}/api/drivers/{{driver-id}}/availability",
+              "host": [
+                "{{Driver-service}}"
+              ],
+              "path": [
+                "api",
+                "drivers",
+                "{{driver-id}}",
+                "availability"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateDriverLocation",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " {\n      \"latitude\": 12.9716,\n      \"longitude\": 77.5946\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Driver-service}}/api/drivers/{{driver-id}}/location",
+              "host": [
+                "{{Driver-service}}"
+              ],
+              "path": [
+                "api",
+                "drivers",
+                "{{driver-id}}",
+                "location"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "NearByDriver",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " {\n      \"latitude\": 12.9716,\n      \"longitude\": 77.5946,\n      \"radiusKm\": 5.0,\n      \"vehicleType\": \"SEDAN\",\n      \"limit\": 10\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{Driver-service}}/api/drivers/nearby",
+              "host": [
+                "{{Driver-service}}"
+              ],
+              "path": [
+                "api",
+                "drivers",
+                "nearby"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "user-service",
+      "item": [
+        {
+          "name": "checking-health-req-forUserService",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Service-info-UserService",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "User-Registered",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"riz\",\n  \"email\": \"riza@gmail.com\",\n  \"phone\": \"9876543295\",\n  \"password\": \"Rider@1234\",\n  \"role\": \"RIDER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Driver-registered",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Bobby Driver\",\n  \"email\": \"bobby@example.com\",\n  \"phone\": \"7876543211\",\n  \"password\": \"Driver@123\",\n  \"role\": \"DRIVER\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login-With-Email-For-Driver",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json= pm.response.json();",
+                  "pm.environment.set(\"access-token\", json.access-token);",
+                  "pm.environment.set(\"refresh-token\", json.refresh - token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailOrPhone\": \"bobby@example.com\",\n  \"password\": \"Driver@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{User-service}}/api/auth/login",
+              "host": [
+                "{{User-service}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Driver and Email have same login route"
+          },
+          "response": [
+            {
+              "name": "Login-With-Email",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"emailOrPhone\": \"bobby@example.com\",\n  \"password\": \"Driver@123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{User-service}}/api/auth/login",
+                  "host": [
+                    "{{User-service}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "X-XSS-Protection",
+                  "value": "0"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, no-store, max-age=0, must-revalidate"
+                },
+                {
+                  "key": "Pragma",
+                  "value": "no-cache"
+                },
+                {
+                  "key": "Expires",
+                  "value": "0"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "vary",
+                  "value": "accept-encoding"
+                },
+                {
+                  "key": "Content-Encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sat, 21 Feb 2026 09:25:50 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"message\": \"Login successful\",\n    \"data\": {\n        \"accessToken\": \"eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiRFJJVkVSIiwidHlwZSI6IkFDQ0VTUyIsInVzZXJJZCI6OCwiZW1haWwiOiJib2JieUBleGFtcGxlLmNvbSIsInN1YiI6ImJvYmJ5QGV4YW1wbGUuY29tIiwiaXNzIjoiVmVsb0NpdHkiLCJpYXQiOjE3NzE2NjU5NTAsImV4cCI6MTc3MTY2Njg1MH0.5Qmnrmk1yRkiH1oxXJJfAtmYIQW4zJAy7GOSGXXa-DA\",\n        \"refreshToken\": \"eyJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoiUkVGUkVTSCIsInVzZXJJZCI6OCwic3ViIjoiYm9iYnlAZXhhbXBsZS5jb20iLCJpc3MiOiJWZWxvQ2l0eSIsImlhdCI6MTc3MTY2NTk1MCwiZXhwIjoxNzcyMjcwNzUwfQ.mSHelrIma06SS-h0LTZMctyaORP3gCMd-UcHVnvV-9g\",\n        \"tokenType\": \"Bearer\",\n        \"expiresIn\": 900,\n        \"user\": {\n            \"id\": 8,\n            \"name\": \"Bobby Driver\",\n            \"email\": \"bobby@example.com\",\n            \"phone\": \"7876543211\",\n            \"role\": \"DRIVER\",\n            \"isActive\": true,\n            \"isVerified\": false,\n            \"profileImageUrl\": \"https://example.com/alice.jpg\",\n            \"createdAt\": \"2026-02-18T09:40:02.821939\",\n            \"updatedAt\": \"2026-02-18T10:13:39.250251\"\n        }\n    },\n    \"timestamp\": \"2026-02-21T14:55:50.704487\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"refreshToken\" :\"eyJhbGciOiJIUzI1NiJ9.eyJ0eXBlIjoiUkVGUkVTSCIsInVzZXJJZCI6OCwic3ViIjoiYm9iYnlAZXhhbXBsZS5jb20iLCJpc3MiOiJWZWxvQ2l0eSIsImlhdCI6MTc3MTM4OTIxOSwiZXhwIjoxNzcxOTk0MDE5fQ.qeVY7d7ljXT-3l3BGu02FAQ5CDlW0DEXhuKPkbrlo44\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/auth/refresh-token",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "auth",
+                "refresh-token"
+              ]
+            },
+            "description": "refresh token ham send karenge aur ye api hame return me fresh token dega"
+          },
+          "response": []
+        },
+        {
+          "name": "GetUserProfile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiRFJJVkVSIiwidHlwZSI6IkFDQ0VTUyIsInVzZXJJZCI6OCwiZW1haWwiOiJib2JieUBleGFtcGxlLmNvbSIsInN1YiI6ImJvYmJ5QGV4YW1wbGUuY29tIiwiaXNzIjoiVmVsb0NpdHkiLCJpYXQiOjE3NzEzODkzMTYsImV4cCI6MTc3MTM5MDIxNn0.VmhSHuEpqoaI-ghiIovlA7CS2HbmgC47hrcmmxSFddA",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8081/api/users/profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "users",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update-User-Profile",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "View-user's -by-ID",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "ChangePassword",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "LogOut",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "LoginWithEmailForUser",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Rider-Service",
+      "item": [
+        {
+          "name": "HealthChecker",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "InfoChecker",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "RideRequest",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "FareEstimates",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "RideInfoByRideId",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "RidesHistoryByUserId",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Active",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "CancelRide",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Ride-AcceptBy-User",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Driver-Arrived",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{driver-id}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{Rider-service}}/api/rides/{{ride-id}}/driver-arrived",
+              "host": [
+                "{{Rider-service}}"
+              ],
+              "path": [
+                "api",
+                "rides",
+                "{{ride-id}}",
+                "driver-arrived"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Ride-Start",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{driver-id}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{Rider-service}}/api/rides/{{ride-id}}/start",
+              "host": [
+                "{{Rider-service}}"
+              ],
+              "path": [
+                "api",
+                "rides",
+                "{{ride-id}}",
+                "start"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "RideStatus",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-User-Id",
+                "value": "{{driver-id}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{Rider-service}}/api/rides/{{ride-id}}/complete",
+              "host": [
+                "{{Rider-service}}"
+              ],
+              "path": [
+                "api",
+                "rides",
+                "{{ride-id}}",
+                "complete"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Payment-service",
+      "item": [
+        {
+          "name": "Create-Wallet",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{Payment-service}}/api/wallets/create?userId={{user-id}}",
+              "host": [
+                "{{Payment-service}}"
+              ],
+              "path": [
+                "api",
+                "wallets",
+                "create"
+              ],
+              "query": [
+                {
+                  "key": "userId",
+                  "value": "{{user-id}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get-Wallet",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Payment-service}}/api/wallets/user/{{user-id}}",
+              "host": [
+                "{{Payment-service}}"
+              ],
+              "path": [
+                "api",
+                "wallets",
+                "user",
+                "{{user-id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GetBalance",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "AddMoney",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Deduct",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "Refund",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "TransactionsUserId",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "TransactionsDetail",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Notificaiton-service",
+      "item": [
+        {
+          "name": "Send",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "NotificaitionUserUnreads",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "UnreadCount",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "ReadAll",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{Notification-service}}/api/notifications/user/{{user-id}}/read-all",
+              "host": [
+                "{{Notification-service}}"
+              ],
+              "path": [
+                "api",
+                "notifications",
+                "user",
+                "{{user-id}}",
+                "read-all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteNotification",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "GetNotificationFromId",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

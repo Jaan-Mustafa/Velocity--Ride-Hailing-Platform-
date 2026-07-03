@@ -1,0 +1,747 @@
+{
+	"info": {
+		"_postman_id": "velocity-complete-phase3-4",
+		"name": "VeloCity - Complete API (Phase 3 & 4)",
+		"description": "Complete API collection for VeloCity ride-hailing application covering User Service (Phase 3) and Driver Service (Phase 4). Includes user registration, authentication, driver management, and location tracking.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. User Service (Phase 3)",
+			"item": [
+				{
+					"name": "1.1 Register Rider",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"rider_user_id\", jsonData.data.id);",
+									"    pm.environment.set(\"rider_email\", jsonData.data.email);",
+									"    console.log(\"Rider registered with ID: \" + jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Rider\",\n  \"email\": \"john.rider@test.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"password123\",\n  \"role\": \"RIDER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new rider account"
+					},
+					"response": []
+				},
+				{
+					"name": "1.2 Register Driver User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"driver_user_id\", jsonData.data.id);",
+									"    pm.environment.set(\"driver_email\", jsonData.data.email);",
+									"    console.log(\"Driver user registered with ID: \" + jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Mike Driver\",\n  \"email\": \"mike.driver@test.com\",\n  \"phone\": \"9876543211\",\n  \"password\": \"Password@123\",\n  \"role\": \"DRIVER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a new driver user account"
+					},
+					"response": []
+				},
+				{
+					"name": "1.3 Register Second Driver User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"driver2_user_id\", jsonData.data.id);",
+									"    console.log(\"Second driver user registered with ID: \" + jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Sarah Driver\",\n  \"email\": \"sarah.driver@test.com\",\n  \"phone\": \"9876543212\",\n  \"password\": \"Password@123\",\n  \"role\": \"DRIVER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Register a second driver user for testing multiple drivers"
+					},
+					"response": []
+				},
+				{
+					"name": "1.4 Login Rider",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"rider_access_token\", jsonData.data.accessToken);",
+									"    pm.environment.set(\"rider_refresh_token\", jsonData.data.refreshToken);",
+									"    console.log(\"Rider logged in successfully\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"emailOrPhone\": \"john.rider@test.com\",\n  \"password\": \"Password@123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login as rider and get JWT tokens"
+					},
+					"response": []
+				},
+				{
+					"name": "1.5 Login Driver",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"driver_access_token\", jsonData.data.accessToken);",
+									"    pm.environment.set(\"driver_refresh_token\", jsonData.data.refreshToken);",
+									"    console.log(\"Driver logged in successfully\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"emailOrPhone\": \"mike.driver@test.com\",\n  \"password\": \"Password@123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Login as driver and get JWT tokens"
+					},
+					"response": []
+				},
+				{
+					"name": "1.6 Get Rider Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{rider_access_token}}"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/users/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"profile"
+							]
+						},
+						"description": "Get authenticated rider's profile"
+					},
+					"response": []
+				},
+				{
+					"name": "1.7 Update Rider Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{rider_access_token}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"John Rider Updated\",\n  \"phone\": \"9876543210\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"profile"
+							]
+						},
+						"description": "Update rider profile information"
+					},
+					"response": []
+				}
+			],
+			"description": "User Service endpoints for registration, authentication, and profile management"
+		},
+		{
+			"name": "2. Driver Service (Phase 4)",
+			"item": [
+				{
+					"name": "2.1 Register Driver 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"driver1_id\", jsonData.data.id);",
+									"    console.log(\"Driver 1 registered with ID: \" + jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": {{driver_user_id}},\n  \"licenseNumber\": \"DL1234567890\",\n  \"vehicleType\": \"SEDAN\",\n  \"vehicleModel\": \"Toyota Camry\",\n  \"vehicleNumber\": \"KA01AB1234\"\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/register",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"register"
+							]
+						},
+						"description": "Register first driver with vehicle details"
+					},
+					"response": []
+				},
+				{
+					"name": "2.2 Register Driver 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.environment.set(\"driver2_id\", jsonData.data.id);",
+									"    console.log(\"Driver 2 registered with ID: \" + jsonData.data.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": {{driver2_user_id}},\n  \"licenseNumber\": \"DL9876543210\",\n  \"vehicleType\": \"SUV\",\n  \"vehicleModel\": \"Honda CR-V\",\n  \"vehicleNumber\": \"KA01AB5678\"\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/register",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"register"
+							]
+						},
+						"description": "Register second driver for testing multiple drivers"
+					},
+					"response": []
+				},
+				{
+					"name": "2.3 Get Driver 1 Profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/{{driver1_id}}",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driver1_id}}"
+							]
+						},
+						"description": "Get driver profile by driver ID"
+					},
+					"response": []
+				},
+				{
+					"name": "2.4 Get Driver by User ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/user/{{driver_user_id}}",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"user",
+								"{{driver_user_id}}"
+							]
+						},
+						"description": "Get driver profile by user ID"
+					},
+					"response": []
+				},
+				{
+					"name": "2.5 Driver 1 - Go Online",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isAvailable\": true\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/{{driver1_id}}/availability",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driver1_id}}",
+								"availability"
+							]
+						},
+						"description": "Make driver 1 available (online)"
+					},
+					"response": []
+				},
+				{
+					"name": "2.6 Driver 2 - Go Online",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isAvailable\": true\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/{{driver2_id}}/availability",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driver2_id}}",
+								"availability"
+							]
+						},
+						"description": "Make driver 2 available (online)"
+					},
+					"response": []
+				},
+				{
+					"name": "2.7 Driver 1 - Update Location (Koramangala)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"latitude\": 12.9352,\n  \"longitude\": 77.6245\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/{{driver1_id}}/location",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driver1_id}}",
+								"location"
+							]
+						},
+						"description": "Update driver 1 location to Koramangala, Bangalore"
+					},
+					"response": []
+				},
+				{
+					"name": "2.8 Driver 2 - Update Location (Indiranagar)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"latitude\": 12.9716,\n  \"longitude\": 77.6412\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/{{driver2_id}}/location",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driver2_id}}",
+								"location"
+							]
+						},
+						"description": "Update driver 2 location to Indiranagar, Bangalore"
+					},
+					"response": []
+				},
+				{
+					"name": "2.9 Find Nearby Drivers (All Types)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"latitude\": 12.9352,\n  \"longitude\": 77.6245,\n  \"radiusKm\": 5.0,\n  \"limit\": 10\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/nearby",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"nearby"
+							]
+						},
+						"description": "Find all nearby drivers within 5km radius from Koramangala"
+					},
+					"response": []
+				},
+				{
+					"name": "2.10 Find Nearby Drivers (SEDAN Only)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"latitude\": 12.9352,\n  \"longitude\": 77.6245,\n  \"radiusKm\": 5.0,\n  \"vehicleType\": \"SEDAN\",\n  \"limit\": 10\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/nearby",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"nearby"
+							]
+						},
+						"description": "Find only SEDAN type drivers nearby"
+					},
+					"response": []
+				},
+				{
+					"name": "2.11 Find Nearby Drivers (SUV Only)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"latitude\": 12.9352,\n  \"longitude\": 77.6245,\n  \"radiusKm\": 5.0,\n  \"vehicleType\": \"SUV\",\n  \"limit\": 10\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/nearby",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"nearby"
+							]
+						},
+						"description": "Find only SUV type drivers nearby"
+					},
+					"response": []
+				},
+				{
+					"name": "2.12 Driver 1 - Go Offline",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isAvailable\": false\n}"
+						},
+						"url": {
+							"raw": "{{driver_base_url}}/api/drivers/{{driver1_id}}/availability",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"api",
+								"drivers",
+								"{{driver1_id}}",
+								"availability"
+							]
+						},
+						"description": "Make driver 1 unavailable (offline)"
+					},
+					"response": []
+				}
+			],
+			"description": "Driver Service endpoints for driver management and location tracking"
+		},
+		{
+			"name": "3. Health Checks",
+			"item": [
+				{
+					"name": "3.1 User Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/actuator/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Check User Service health status"
+					},
+					"response": []
+				},
+				{
+					"name": "3.2 Driver Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{driver_base_url}}/actuator/health",
+							"host": [
+								"{{driver_base_url}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Check Driver Service health status"
+					},
+					"response": []
+				}
+			],
+			"description": "Health check endpoints for all services"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8081",
+			"type": "string"
+		},
+		{
+			"key": "driver_base_url",
+			"value": "http://localhost:8082",
+			"type": "string"
+		}
+	]
+}
+
